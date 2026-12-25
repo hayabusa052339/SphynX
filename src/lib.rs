@@ -6,7 +6,7 @@ macro_rules! def_async_node {
                 $( $field:ident : $type:ty = $init:expr; )*
             }
             $(
-                // ↓ ここのカッコの中を $($arg:tt)* に変更！
+
                 fn $fn_name:ident ( $($arg:tt)* ) $body:block
             )*
         }
@@ -23,7 +23,7 @@ macro_rules! def_async_node {
             }
 
             $(
-                // ↓ ここも $($arg:tt)* に変更！（&mut self を消す）
+                
                 pub async fn $fn_name( $($arg)* ) $body
             )*
         }

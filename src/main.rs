@@ -9,10 +9,12 @@ def_async_node! {
 
         fn set_speed(&mut self, new_speed: f32) {
             self.speed = new_speed;
+            println!("Speed set to: {}", self.speed);
         }
 
         fn set_direction(&mut self, new_direction: f32) {
             self.direction = new_direction;
+            println!("Direction set to: {}", self.direction);
         }
     }
 }
