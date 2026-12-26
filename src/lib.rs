@@ -5,10 +5,10 @@ macro_rules! def_async_node {
             state {
                 $( $field:ident : $type:ty = $init:expr; )*
             }
-            $(
-
-                fn $fn_name:ident ( $($arg:tt)* ) $body:block
+              $(
+                fn $fn_name:ident ( $($arg:tt)* ) $( -> $ret:ty )? $body:block
             )*
+
         }
     ) => {
         pub struct $node_name {
@@ -24,7 +24,7 @@ macro_rules! def_async_node {
 
             $(
                 
-                pub async fn $fn_name( $($arg)* ) $body
+                pub async fn $fn_name( $($arg)* ) $( -> $ret )? $body
             )*
         }
     };

@@ -1,8 +1,26 @@
 [package]
-name = "Sphynx"
+name = "SphynX"
 version = "0.1.0"
 edition = "2024"
+description = "Lightweight async robotics control framework with seamless sim/real GPIO abstraction"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com"
+readme = "README.md"
+keywords = ["robotics", "gpio", "zenoh", "async"]
+categories = ["hardware-support", "asynchronous"]
 
 [dependencies]
-tokio = { version = "1.55.0", features = ["full"] }
-zenoh = "1.10.2"
+tokio = { version = "1", features = ["full"] }
+zenoh = "1.0"
+ftdi-embedded-hal = { version = "0.22.0", optional = true }
+
+# Linux実機でのみ有効化するクレート（WindowsのIDEでエラーにならないようにする）
+[target.'cfg(target_os = "linux")'.dependencies]
+gpiocdev = { version = "0.8.0", optional = true }
+linux-embedded-hal = { version = "0.4.0", optional = true }
+
+[features]
+default = ["sim"]
+sim = []
+linux = ["dep:gpiocdev", "dep:linux-embedded-hal"]
+usb = ["dep:ftdi-embedded-hal"]
